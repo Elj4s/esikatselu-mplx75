@@ -1,0 +1,6 @@
+/* Self-hosted (no third-party requests): Google Fonts' latin subsets, variable, axes already cut to what the
+   site declares (Literata opsz 7–72, wght 400–600; Figtree wght 400–600). Latin covers ä ö å € – and ’. */
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("/esikatselu-mplx75/fonts/literata-latin.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("/esikatselu-mplx75/fonts/figtree-latin.woff2") format("woff2"); }

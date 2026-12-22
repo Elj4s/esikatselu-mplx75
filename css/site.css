@@ -1,0 +1,504 @@
+/* Page CSS for pellosniemilaw.fi, on top of the taste kit (system.css, layout.css). Only what the kit lacks:
+   the logo lock-up, the phone link in the phone header, the reception card in the hero, the service rows,
+   the price figure and the visit block. Every value comes from the kit's tokens (--s-*, --t-*, --r-*). */
+
+/* Finnish legal compounds (perintöasioiden, edunvalvontavaltakirja) break by the language at 320 px */
+:root:lang(fi) :is(h1, h2, h3, p, li, dd, address) { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+
+/* ------------------------------------------------------------ the logo: monogram + two-line name */
+.nav__logo { gap: var(--s-3); }
+.nav__logo img.nav__mono { height: 40px; width: auto; }
+.nav__name { display: grid; gap: 2px; line-height: 1; }
+.nav__name-small { font-family: var(--font-text); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.nav__name-big { font-family: var(--font-display); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+/* the logo's small line is the client's lettering ("ASIANAJOTOIMISTO" on the logo), not a UI label */
+
+/* the phone in the bar: a plain word on desktop, a one-tap link in the phone header */
+.nav__phone { font-variant-numeric: tabular-nums; }
+.nav__tel { display: none; }
+@media (max-width: 639px) {
+  .nav__name-small { display: none; }
+  .nav__name-big { font-size: 20px; }
+  .nav__logo img.nav__mono { height: 34px; }
+}
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav__tel {
+    display: inline-flex; align-items: center; gap: var(--s-2); margin-left: auto; min-height: 44px; padding-inline: var(--s-3);
+    border: 1px solid var(--line-strong); border-radius: var(--r-btn); font-size: var(--t-small); font-weight: 500; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .nav:not(.is-open) .nav__tel + .nav__toggle { margin-left: 0; }
+  .nav.is-open .nav__tel { display: none; }
+}
+@media (max-width: 359px) { .nav__name { display: none; } }
+
+/* ------------------------------------------------------------ hero: text on span-7, the reception card on span-5 */
+.hero--split { --ly-scale: .8; }
+.hero--split .hero__text { display: flex; flex-direction: column; height: 100%; }
+.hero--split .hero__text h1 { max-width: none; }
+.hero--split .hero__text .btn-row { margin-top: var(--s-7); }
+.hero--split .hero__text .hero-facts { margin-top: auto; padding-top: var(--s-7); }
+
+/* the reception card: Anna's own portrait at its native 286 px (never upscaled), her name and title under it */
+.reception {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
+  padding: var(--s-7); background: var(--g-alt, var(--surface)); border-radius: var(--r-lg);
+}
+.reception picture { display: block; }
+.reception__img { display: block; width: 286px; max-width: 100%; height: auto; aspect-ratio: 286 / 400; object-fit: cover; }
+.reception__name { margin: var(--s-5) 0 0; font: 500 var(--t-card)/1.2 var(--font-display); letter-spacing: -0.01em; }
+.reception__role { margin: var(--s-1) 0 0; color: var(--muted); }
+
+@media (max-width: 1023px) {
+  .hero--split .hero__text { height: auto; }
+  .hero--split .hero__media.reception { flex: none; min-height: 0; }
+}
+@media (max-width: 639px) { .hero--split .hero__text .btn-row { margin-top: var(--s-5); } }
+
+/* ------------------------------------------------------------ #palvelut: four linked rows, no icon cards */
+.services { list-style: none; margin: 0; padding: 0; }
+.services__row + .services__row { border-top: 1px solid var(--line); }
+.services__link {
+  display: grid; grid-template-columns: 128px minmax(0, 4fr) minmax(0, 6fr) 24px; gap: var(--s-2) var(--s-6);
+  align-items: center; padding-block: var(--s-4); color: var(--ink);
+}
+/* the row's picture: a licensed stand-in (data-stand-in), 4:3, square corners; zooms 1.03 inside its frame on hover */
+.services__pic { display: block; aspect-ratio: 4 / 3; overflow: clip; background: var(--surface); }
+.services__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--m-image-out, 400ms) var(--ease); }
+.services__name { margin: 0; font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+.services__body { display: grid; gap: var(--s-2); }
+.services__cases { font-weight: 500; color: var(--accent); }
+.services__text { color: var(--ink); max-width: 62ch; }
+.services__arrow { width: 16px; height: 16px; align-self: center; justify-self: end; color: var(--ink); }
+@media (hover: hover) {
+  .services__link:hover .services__name { color: var(--action); }
+  .services__link:hover .services__pic img { transform: scale(1.03); transition-duration: var(--m-image, 600ms); }
+}
+@media (prefers-reduced-motion: reduce) { .services__pic img { transition: none; } }
+@media (max-width: 1023px) {
+  .services__link { grid-template-columns: 96px minmax(0, 1fr) 20px; column-gap: var(--s-5); align-items: start; }
+  .services__pic { grid-row: 1 / span 2; }
+  .services__name { grid-column: 2; }
+  .services__body { grid-column: 2; grid-row: 2; }
+  .services__arrow { grid-column: 3; grid-row: 1; }
+}
+/* the phone: a 64px picture beside the name, the case line (the visitor's own words) under both; the paragraph waits on the service page */
+@media (max-width: 639px) {
+  .services__text { display: none; }
+  .services__link { grid-template-columns: 64px minmax(0, 1fr) 20px; column-gap: var(--s-4); row-gap: var(--s-2); padding-block: var(--s-3); align-items: center; }
+  .services__pic { grid-row: 1; }
+  .services__body { grid-column: 1 / -1; grid-row: 2; }
+  .services__name { font-size: 21px; }
+  .services__pic { height: 48px; }
+}
+
+/* ------------------------------------------------------------ fees: a quiet note, not a band (user 2026-12-22: prices kept small).
+   In the contact section's left column under the phone and email, on Yhteystiedot (#palkkiot) and /en/ (#fees):
+   a hairline, a small muted label like "Toimisto", three body-size lines */
+.fees { display: grid; gap: var(--s-2); max-width: 60ch; margin-top: var(--s-5); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.fees h3 { margin: 0 0 var(--s-1); }
+.fees p { margin: 0; }
+/* desktop: the block sits at the middle of its screen, not in its top half */
+@media (min-width: 1024px) { #minusta > .wrap { display: flex; flex-direction: column; justify-content: center; } }
+
+/* ------------------------------------------------------------ #minusta: Anna's own sentence, then the short bio */
+#minusta .mo-wh__text { margin: 0; max-width: 24ch; font-size: var(--t-h2); }
+#minusta .about { margin-top: var(--s-7); }
+.about__name { margin: 0; font: 500 var(--t-card)/1.2 var(--font-display); }
+@media (max-width: 639px) { #minusta .about { margin-top: var(--s-7); } }
+
+/* ------------------------------------------------------------ #yhteys: the form in its column, no panel (text on the column line) */
+.contact-form { grid-template-columns: minmax(0, 1fr); }
+.contact-form .form__status:empty { display: none; }
+.field__hint { margin: 0; font-weight: 400; color: var(--muted); }
+.contact-form .btn-row .btn { width: 100%; }
+.link--inline { display: inline; font-weight: 500; }
+.link--inline::after { content: none; }
+/* the phone: the whole block fits one screen (844 less the bar), so no second, empty screen */
+@media (max-width: 639px) {
+  #yhteys .grid { row-gap: var(--s-4); }
+  #yhteys .stack-4 { gap: var(--s-3); }
+  #yhteys .t-lead { font-size: var(--t-body); }
+  .contact-form { row-gap: var(--s-3); }
+  .contact-form .field { gap: 4px; }
+  .contact-form textarea { min-height: 72px; height: 72px; }
+}
+
+/* ------------------------------------------------------------ the closing: where the office is, set large */
+.visit-close__contact a.link { font-size: var(--t-lead); }
+.footer__nav ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-6); list-style: none; margin: 0; padding: 0; }
+/* the kit zeroes a footer list's gap on phones (it expects a vertical list); these links stay a wrapped row */
+@media (max-width: 639px) {
+  footer .footer__nav ul:has(> li > a) { column-gap: var(--s-5); row-gap: 0; }
+  footer.closing > .wrap { row-gap: var(--s-6); }
+  .footer__nav { margin-top: 0; }
+}
+
+/* ------------------------------------------------------------ hero overrides of the kit */
+/* layout.css sets .hero__media > picture > img absolute at 100% cover, which upscaled the 286 px portrait */
+.hero__media.reception > picture > img { position: static; inset: auto; width: 286px; max-width: 100%; height: auto; }
+/* the kit hides .hero-facts under 1024; here the facts fill the hero's foot on tablet and phone */
+@media (max-width: 1023px) {
+  .hero--split .hero__text .hero-facts { display: grid; margin-top: var(--s-7); }
+  /* tablet: the card becomes a row, the portrait at 120 px, so the hero stays one screen */
+  .hero--split .hero__media.reception {
+    display: grid; grid-template-columns: 120px 1fr; column-gap: var(--s-5); align-items: center; padding: var(--s-5); margin-top: var(--s-6);
+  }
+  .hero--split .hero__media.reception > picture { grid-row: span 2; }
+  .hero__media.reception > picture > img { width: 120px; }
+  .hero--split .reception__name { margin: 0; align-self: end; }
+  .hero--split .reception__role { align-self: start; }
+}
+@media (max-width: 639px) {
+  .hero--split .hero__media.reception { grid-template-columns: 72px 1fr; column-gap: var(--s-4); padding: var(--s-4); margin-top: var(--s-5); }
+  .hero__media.reception > picture > img { width: 72px; }
+  .hero--split .hero__text .hero-facts { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-6); }
+  .hero--split .hero__text .hero-facts > div { grid-template-columns: 8.5em minmax(0, 1fr); gap: var(--s-3); align-items: baseline; }
+}
+@media (min-width: 640px) { footer.closing > .wrap { row-gap: var(--s-7); } }
+
+/* ------------------------------------------------------------ fixes after check-site (phone matrix) */
+/* Phase 8 keyboard pass: in the open sheet the phone line sits above the brass button, so what you see follows the Tab
+   order (the phone comes first in the markup; the kit moved it under the button with order 2) */
+@media (max-width: 1023px) { .nav.is-open .nav__actions .nav__link { order: 0; } }
+/* short screens (320x460, a landscape phone): the open menu shows every link above its fixed actions, unscrolled */
+@media (max-width: 1023px) and (max-height: 560px) {
+  .nav.is-open .nav__links { padding-top: var(--s-2); }
+  .nav.is-open .nav__link { height: 44px; font-size: 18px; }
+  .nav.is-open .nav__actions { padding-block: var(--s-3) calc(var(--s-3) + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 560px) and (max-width: 1023px) and (max-height: 560px) {
+  .nav.is-open .nav__actions { grid-template-columns: 1fr 1fr; }
+  .nav.is-open .nav__actions .nav__link { order: 0; height: 48px; }
+}
+/* tap targets: 44px on every touch width (the kit does it under 640 only), the footer's links at every width */
+@media (max-width: 1023px) {
+  .nav__logo, .link { min-height: 44px; }
+  .link--inline { min-height: 0; }
+}
+.footer__nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__nav ul { row-gap: 0; }
+/* the phone: the kit gives a footer with a photograph two screens; here the links are short, so it stays one,
+   the photograph taking what the words leave (at least 120px) */
+@media (max-width: 639px) {
+  .visit-close .grid { row-gap: var(--s-4); }
+  .visit-close .stack-4 > * + * { margin-top: var(--s-2); }
+}
+@media (max-width: 639px) {
+  .closing__links { gap: var(--s-4); }
+  .footer__nav { padding-top: var(--s-3); }
+  .footer__address { font-size: 26px; }
+}
+@media (max-width: 639px) {
+  .footer__legal { row-gap: 0; column-gap: var(--s-5); justify-content: flex-start; }
+}
+.footer__legal a.credits { display: inline-flex; align-items: center; min-height: 44px; width: auto; }
+.footer__legal { align-items: center; }
+
+/* ------------------------------------------------------------ Phase 4 critique fixes (.impeccable/critique) */
+/* F4: the phone number stays in the desktop bar down to 1024; the links close up to make room */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav__links .nav__link { padding-inline: var(--s-2); }
+  .nav__actions { gap: var(--s-3); }
+}
+/* F7: the reception card is as tall as its contents and ends level with the facts row */
+@media (min-width: 1024px) {
+  .hero--split .hero__media.reception { height: auto; justify-content: flex-start; }
+}
+/* F10: English on the first screen of a touch device (the desktop bar already carries it) */
+.hero-facts__en { display: none; }
+@media (max-width: 1023px) { .hero-facts__en { display: flex; width: fit-content; } }
+/* F9: Anna's own portrait in Minusta on tablet and phone, where the hero shows it as a thumbnail; never above 286px */
+.about__who { display: grid; align-content: start; gap: var(--s-5); }
+.about__portrait { display: none; }
+.about__portrait img { display: block; width: 100%; max-width: 286px; height: auto; }
+@media (max-width: 1023px) {
+  .about__portrait { display: block; }
+  .about__who { grid-template-columns: 200px minmax(0, 1fr); align-items: end; }
+}
+@media (max-width: 639px) { .about__who { grid-template-columns: 128px minmax(0, 1fr); column-gap: var(--s-4); } }
+/* F27: the bio lead keeps a reading measure on tablet */
+#minusta .t-lead { max-width: 60ch; }
+/* F26: the number in its international form beside the Finnish one */
+.visit-close__intl { margin-left: var(--s-3); font-size: var(--t-small); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* F21: the copyright and the credits on one line from 640 up */
+.footer__legal a.credits { flex-basis: auto; }
+@media (min-width: 640px) { .footer--visit .footer__legal { justify-content: flex-start; column-gap: var(--s-6); } }
+/* F8: on desktop the hero's text block and the card sit together at the screen's middle, no band between the buttons and the facts */
+@media (min-width: 1024px) {
+  .hero--split .hero-text.hero__grid { grid-template-rows: auto; align-content: center; align-items: start; }
+  .hero--split .hero__text { height: auto; align-self: start; }
+  .hero--split .hero__text .hero-facts { margin-top: var(--s-8); padding-top: 0; }
+  .hero--split .hero__media.reception { align-self: start; }
+}
+/* F15: the bridge crop shows the pylon heads */
+/* the phone: Palvelut and Minusta stay one screen with the longer estate line and the portrait */
+@media (max-width: 639px) {
+  .services__link { padding-block: var(--s-4); }
+  #minusta .about { margin-top: var(--s-6); }
+}
+/* tablet: the bar keeps the contact button (secondary) beside the phone pill and the menu button */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
+  .nav:not(.is-open) .nav__actions > .nav__phone { display: none; }
+  .nav:not(.is-open) .nav__actions > .nav__cta { display: inline-flex; height: 44px; }
+  .nav:not(.is-open) .nav__tel { margin-left: 0; }
+  /* the hero's two actions stack on the page margin (side by side, "tai soita" fell a few px off the facts' column line) */
+  .hero--split .hero__text .btn-row { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .hero--split .hero__text .btn-row > .btn--secondary { padding-inline-start: 0; }
+}
+
+/* ------------------------------------------------------------ Phase 5 (adapt) */
+/* iPhone landscape: viewport-fit=cover lets the page run under the notch; both content edges step in by the larger inset, so they stay equal */
+.wrap, .container { width: min(100% - 2 * max(var(--gut), env(safe-area-inset-left), env(safe-area-inset-right)), var(--container)); }
+/* a tall tablet (portrait 640-1023): a section is as tall as its content, not a whole 1000+px screen of paper;
+   the hero stays the first screen alone, its content at the middle */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0; }
+  .hero--split .hero-text.hero__grid { justify-content: center; }
+}
+/* the approved 62-character h1 tops out at 64px on desktop (the kit's 72px let it take a third of the screen) */
+@media (min-width: 1024px) { .hero--split { --ly-h1: clamp(40px, 3.048vw + 28.11px, 64px); } .hero--split h1 { font-size: var(--ly-h1); } }
+/* tablet: the reception card as wide as the portrait and the name, not a full-width band with an empty right half */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--split .hero__media.reception { align-self: flex-start; width: fit-content; padding-right: var(--s-8); }
+}
+
+/* ------------------------------------------------------------ Phase 5 fixes after the re-critique and the blind comparison */
+/* F13: the portrait stands at the middle of its card, the name under it, no empty strip beside it */
+@media (min-width: 1024px) {
+  .hero--split .hero__media.reception { align-items: center; text-align: center; }
+}
+/* F3: form fields carry a 3:1 edge on paper (WCAG 1.4.11); focus and error keep the kit's colours */
+.contact-form :is(input, select, textarea):not(:focus, [aria-invalid="true"]) { border-color: color-mix(in oklab, var(--ink) 50%, transparent); }
+/* F5: a 44px tap height from padding, so the underline sits under the words (min-height put it 10-12px below) */
+@media (max-width: 1023px) {
+  /* :root x3 outweighs motion.css's underline rule (0,3,1), which sets padding-bottom: 2px */
+  :root:root:root .link:not(.link--inline) { min-height: 0; padding-block: 11px; padding-block: max(4px, calc((46px - 1lh) / 2)); background-origin: content-box; }
+}
+/* F20: one arrow on the page: the text link draws the buttons' arrow, not the font's "→" */
+.link:not(.link--inline)::after { content: ""; width: 12px; height: 12px; flex: none; background: currentColor;
+  -webkit-mask: var(--btn-glyph) center / contain no-repeat; mask: var(--btn-glyph) center / contain no-repeat; }
+/* F21: in the open sheet the contact action is the brass button */
+.nav.is-open .nav__actions .nav__cta { background: var(--action); color: var(--action-ink); border-color: var(--action);
+  text-decoration: none; justify-content: center; padding-inline: var(--s-5); }
+/* F17: on the phone "tai soita" sits on the left line under the full-width button */
+@media (max-width: 639px) {
+  .hero--split .hero__text .btn-row { justify-content: flex-start; }
+  /* the kit stretches the row's buttons; the text action takes its own width on the left line */
+  :is(.hero--split .hero__text, .page-head) .btn-row > .btn--secondary { padding-inline-start: 0; align-self: flex-start; width: fit-content; }
+}
+/* F1: the international row keeps its paragraph on the phone (the Hague sentence is Anna's own proof) */
+@media (max-width: 639px) { .services__text.services__text--keep { display: block; } }
+/* Minusta: the attribution beside the statement on desktop; the bio follows on the left */
+@media (max-width: 1023px) { #minusta .about-head { row-gap: var(--s-6); } }
+/* small desktop (the statement wraps to 7 lines): the attribution signs it at the foot of the row, level with the bio's last line (no hole under it) */
+@media (min-width: 1024px) and (max-width: 1279px) { #minusta .about__who { align-self: end; } }
+@media (max-width: 639px) { #minusta .about-head { row-gap: var(--s-5); } #minusta .about { margin-top: var(--s-5); } }
+/* the footer without its photograph: the address set larger is the close, the block at the middle of its screen */
+@media (min-width: 1024px) {
+  footer.closing > .wrap > .closing__cta { align-self: center; }
+  .visit-close .footer__address { font-size: clamp(36px, 2.8vw + 12px, 52px); line-height: 1.1; }
+}
+
+/* Phase 8f (blind comparison, 3/3 reviewers): on the homepage the form and the address sat a screen apart (the
+   contact section and the closing were each a full screen). Both now take their content height; the contact keeps
+   --padt on top so the #yhteys anchor still lands clear of the fixed header. */
+html:not([data-page]) main > #yhteys, html:not([data-page]) footer.closing { height: auto; min-height: 0; }
+html:not([data-page]) main > #yhteys { padding-bottom: var(--s-8); }
+html:not([data-page]) footer.closing { padding-top: var(--s-8); }
+@media (min-width: 640px) {
+  html:not([data-page]) main > #yhteys { padding-bottom: var(--s-9); }
+  html:not([data-page]) footer.closing { padding-top: var(--s-9); }
+}
+
+/* Phase 8g (blind comparison rerun, 3/3 reviewers) */
+/* desktop hero: the words run as tall as the card, the facts on the card's foot line (the lower left was empty) */
+@media (min-width: 1024px) {
+  .hero--split .hero-text.hero__grid { align-items: stretch; }
+  .hero--split .hero__text { align-self: stretch; }
+  .hero--split .hero__text .hero-facts { margin-top: auto; padding-top: var(--s-7); }
+}
+/* tablet and phone: no extra band between "tai soita" and the facts */
+@media (max-width: 1023px) { .hero--split .hero__text .hero-facts { padding-top: 0; } }
+/* phone: Anna's card moves up between the actions and the facts, so her face is on the first screen */
+@media (max-width: 639px) {
+  .hero--split .hero__text { display: contents; }
+  .hero--split .hero__text > h1 { order: 1; }
+  .hero--split .hero__text > .btn-row { order: 2; }
+  .hero--split .hero__media.reception { order: 3; }
+  .hero--split .hero__text > .hero-facts { order: 4; margin-top: var(--s-5); }
+}
+/* Minusta's right column on desktop: name, title, a short dated career list, the link (it held only the name and a link) */
+.about__facts { display: none; }
+@media (min-width: 1024px) {
+  .about__facts { display: grid; gap: var(--s-2); margin: var(--s-2) 0 0; padding-top: var(--s-4); border-top: 1px solid var(--line); font-size: var(--t-small); }
+  .about__facts > div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s-3); }
+  .about__facts dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .about__facts dd { margin: 0; text-wrap: pretty; }
+}
+
+/* ------------------------------------------------------------ Phase 6: inner pages (.interface-design/system.md, "Section rhythm" and "New in Phase 6") */
+/* a page of short answers is read top to bottom: sections take their content height, not a screen each */
+html[data-page="inner"] main > :is(section, .section), html[data-page="inner"] footer.closing { height: auto; min-height: 0; padding: var(--s-8) 0; }
+html[data-page="inner"] main > .page-head { padding-top: calc(var(--nav) + var(--s-7)); }
+@media (min-width: 640px) {
+  html[data-page="inner"] main > :is(section, .section), html[data-page="inner"] footer.closing { padding-block: var(--s-9); }
+  html[data-page="inner"] main > .page-head { padding-top: calc(var(--nav) + var(--s-8)); }
+}
+/* two paper sections in a row read as one: the second starts at its content */
+html[data-page="inner"] main > .section:not(.ground-surface) + .section:not(.ground-surface) { padding-top: 0; }
+
+/* page head: breadcrumb, h1, lead, the hero's two actions; the page's own picture or the reception card beside */
+.page-head__grid { align-items: start; row-gap: var(--s-7); }
+@media (min-width: 1024px) { .page-head h1 { font-size: clamp(40px, 3.048vw + 28.11px, 64px); } }
+.page-head__lead { margin-top: var(--s-5); max-width: 52ch; }
+.page-head__text > p:not(.page-head__lead) { margin-top: var(--s-4); max-width: 52ch; }
+.page-head__text > .page-head__role { margin-top: var(--s-3); color: var(--muted); font-size: var(--t-lead); }
+/* service pages: who is speaking in the first person, as visible text (AI answers quote passages, not pages) */
+.page-head__text > .page-head__by { color: var(--muted); }
+.page-head__by a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (hover: hover) { .page-head__by a:hover { text-decoration-color: currentColor; } }
+.page-head .btn-row { margin-top: var(--s-7); }
+.page-head__media picture, .page-head__media img { display: block; }
+.page-head__media .page-head__pic { width: 100%; max-width: 480px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.page-head__text > .link { margin-top: var(--s-4); width: fit-content; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page-head .btn-row { flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .page-head .btn-row > .btn--secondary { padding-inline-start: 0; }
+}
+@media (max-width: 639px) {
+  .page-head .btn-row { justify-content: flex-start; margin-top: var(--s-6); }
+  .page-head .btn-row > .btn--secondary { padding-inline-start: 0; }
+}
+/* the reception card in a page head (Minusta, /en/): the same card as the hero, the portrait at its native 286px */
+.page-head__media.reception { width: fit-content; }
+.page-head__media.reception .reception__img { width: 286px; }
+@media (max-width: 1023px) {
+  .page-head__media.reception { display: grid; grid-template-columns: 120px auto; column-gap: var(--s-5); align-items: center; padding: var(--s-5); }
+  .page-head__media.reception > picture { grid-row: span 2; }
+  .page-head__media.reception .reception__img { width: 120px; }
+  .page-head__media.reception .reception__name { margin: 0; align-self: end; }
+  .page-head__media.reception .reception__role { align-self: start; }
+  .page-head__media.reception:not(:has(.reception__name)) { display: block; width: fit-content; }
+  .page-head__media.reception:not(:has(.reception__name)) .reception__img { width: 200px; }
+  /* the portrait alone (Minusta): her face first, above her name */
+  .page-head__media.reception:not(:has(.reception__name)) { order: -1; }
+}
+@media (max-width: 639px) {
+  .page-head__media.reception { grid-template-columns: 72px auto; column-gap: var(--s-4); padding: var(--s-4); }
+  .page-head__media.reception .reception__img { width: 72px; }
+  .page-head__media.reception:not(:has(.reception__name)) .reception__img { width: 128px; }
+}
+
+/* breadcrumb */
+.crumbs ol { display: flex; flex-wrap: wrap; column-gap: var(--s-2); margin: 0 0 var(--s-5); font-size: var(--t-small); color: var(--muted); }
+.crumbs li { display: flex; align-items: center; gap: var(--s-2); }
+.crumbs li + li::before { content: "›"; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.crumbs a:not([aria-current]) { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.crumbs a[aria-current] { color: var(--ink); }
+@media (hover: hover) { .crumbs a:not([aria-current]):hover { color: var(--ink); text-decoration-color: currentColor; } }
+
+/* topic rows: one answer a row, the same rows-and-hairlines signature as the homepage's services */
+.topics__row { align-items: start; row-gap: var(--s-3); padding-block: var(--s-6); }
+.topics__row:first-child { padding-top: 0; }
+.topics__row:last-child { padding-bottom: 0; }
+.topics__row + .topics__row { border-top: 1px solid var(--line); }
+.topics__h { font-size: var(--t-h3); line-height: 1.2; }
+.topics__body { display: grid; gap: var(--s-4); justify-items: start; }
+.topics__body > p { max-width: 52ch; }
+.topics__body > .link { margin-top: calc(-1 * var(--s-2)); }
+@media (max-width: 639px) { .topics__row { padding-block: var(--s-5); } }
+.section-head + .topics { margin-top: 0; }
+
+/* career and education */
+.timeline { display: grid; gap: var(--s-4); }
+.timeline li { display: grid; grid-template-columns: 9ch minmax(0, 1fr); column-gap: var(--s-5); }
+.timeline__years { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timeline__firm { display: block; color: var(--muted); }
+
+/* contact details on Yhteystiedot */
+.contact-list { display: grid; gap: var(--s-5); margin: var(--s-7) 0 0; }
+.contact-list > div { display: grid; gap: var(--s-1); }
+.contact-list dt { font-size: var(--t-small); color: var(--muted); }
+.contact-list dd { margin: 0; }
+.contact-list dd a.link { font-size: var(--t-lead); }
+.office__address { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); letter-spacing: var(--display-tracking); font-style: normal; }
+
+/* quick exit (Lapsioikeus, Kansainvälinen perheoikeus): calm, always in the same corner, Back does not return */
+.quick-exit {
+  position: fixed; z-index: 40; right: max(var(--s-4), env(safe-area-inset-right)); bottom: calc(var(--s-4) + env(safe-area-inset-bottom));
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-4);
+  background: var(--bg); color: var(--ink); border: 1px solid color-mix(in oklab, var(--ink) 50%, transparent); border-radius: var(--r-btn);
+  font: 500 var(--t-small)/1 var(--font-text);
+}
+@media (hover: hover) { .quick-exit:hover { background: var(--surface); } }
+body:has(.nav.is-open) .quick-exit { display: none; }   /* the link comes first in the markup (first Tab stop), so no sibling selector */
+body:has(> .quick-exit) { padding-bottom: var(--s-8); }
+
+/* a missing fact shown as a placeholder (Tietosuoja until Phase 8), never invented */
+.placeholder { color: var(--muted); border-left: 1px dashed color-mix(in oklab, var(--ink) 50%, transparent); padding-left: var(--s-4); }
+
+/* credits */
+.credits-list ul { display: grid; gap: var(--s-4); max-width: 80ch; }
+.credits-list li { text-wrap: pretty; }
+.credits-list a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+@media (hover: hover) { .credits-list a:hover { text-decoration-color: currentColor; } }
+
+/* 404: the ways on, as a row of text links */
+.ways { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); margin-top: var(--s-6); }
+
+/* ------------------------------------------------------------ Phase 7: motion review (emil-design-eng), calm: feedback, never decoration */
+/* our own press states below replace the grey tap flash on touch */
+html { -webkit-tap-highlight-color: transparent; }
+/* the service row's name turns brass with the buttons' timing (in 150, out 120); on touch the press shows it at once */
+.services__name { transition: color var(--m-out, 120ms) var(--ease); }
+@media (hover: hover) and (pointer: fine) { .services__link:hover .services__name { transition-duration: var(--m-in, 150ms); } }
+.services__link:active .services__name { color: var(--action); transition-duration: 0s; }
+/* text links had no press state: they dim at once while pressed */
+:is(.link, .crumbs a, .credits-list a, .footer__nav a, .footer__legal a):active { opacity: .7; }
+/* phone pill, menu button, quick exit: the press is the shaded ground, no travel (the exit must feel instant) */
+:is(.nav__tel, .nav__toggle, .quick-exit):active { background: var(--surface); }
+/* breadcrumb and credit links change colour and line with the site's link timing, not at once */
+:is(.crumbs a, .credits-list a, .page-head__by a) { transition: color var(--m-out, 120ms) var(--ease), text-decoration-color var(--m-out, 120ms) var(--ease); }
+@media (hover: hover) and (pointer: fine) { :is(.crumbs a, .credits-list a):hover { transition-duration: var(--m-in, 150ms); } }
+
+/* ------------------------------------------------------------ Phase 7: the signature moment of Minusta, the career path (approved by the user 2026-12-22)
+   Every year has a dot on a hairline path. As each role rises into the screen its dot fills ink, its year turns from
+   muted to ink, and an ink segment draws down to the next (older) year: 2024 down to 1994, step by step. Each row is its
+   own scroll timeline, so the chain reads in order. Native CSS scroll timelines where supported (Chrome, Edge, Safari 26);
+   elsewhere site.js drives the same states (.is-js). Under reduced motion, without support and without JS the list stands
+   finished: every dot filled, every segment drawn, every year in ink. Transform, colour and background only. */
+.timeline--path { --dot: 9px; --dot-y: .75em; padding-left: var(--s-5); }
+.timeline--path li { position: relative; }
+.timeline--path li:not(:last-child)::before, .timeline--path li:not(:last-child)::after {
+  content: ""; position: absolute; left: calc(-1 * var(--s-5)); top: var(--dot-y); height: calc(100% + var(--s-4)); width: 1px;
+}
+.timeline--path li::before { background: var(--line-strong); }
+.timeline--path li::after { background: var(--ink); transform-origin: 50% 0; }
+.timeline--path .timeline__years::before {
+  content: ""; position: absolute; z-index: 1; left: calc(-1 * var(--s-5) - (var(--dot) - 1px) / 2); top: calc(var(--dot-y) - var(--dot) / 2);
+  width: var(--dot); height: var(--dot); box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--ink);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline--path li { view-timeline: --step block; }
+    .timeline--path .timeline__years { animation: career-ink linear both; animation-timeline: --step; animation-range: cover 18% cover 28%; }
+    .timeline--path .timeline__years::before { animation: career-dot linear both; animation-timeline: --step; animation-range: cover 22% cover 28%; }
+    .timeline--path li::after { animation: career-draw linear both; animation-timeline: --step; animation-range: cover 28% cover 36%; }
+  }
+}
+@keyframes career-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes career-ink { from { color: var(--muted); } to { color: var(--ink); } }
+@keyframes career-dot { from { background: var(--bg); border-color: var(--muted); } to { background: var(--ink); border-color: var(--ink); } }
+/* the script fallback: site.js sets --seg (0..1) and .is-on per row from the same cover ranges */
+.timeline--path.is-js li::after { transform: scaleY(var(--seg, 0)); }
+.timeline--path.is-js .timeline__years { color: var(--muted); transition: color 200ms ease; }
+.timeline--path.is-js .timeline__years::before { background: var(--bg); border-color: var(--muted); transition: background-color 200ms ease, border-color 200ms ease; }
+.timeline--path.is-js li.is-on .timeline__years { color: var(--ink); }
+.timeline--path.is-js li.is-on .timeline__years::before { background: var(--ink); border-color: var(--ink); }
+
+/* Phase 8: the form's bot trap (laheta.php ignores a message that fills it); off screen and inert: out of the Tab order and the accessibility tree */
+.field-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
